@@ -39,6 +39,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Lets you attach a screenshot to a message you send us.</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>We use this permission to show you more relevant ads and measure ad performance.</string>
 	<key>SKAdNetworkItems</key>
