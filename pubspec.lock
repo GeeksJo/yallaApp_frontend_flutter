@@ -594,7 +594,7 @@ packages:
     description:
       path: "."
       ref: development
-      resolved-ref: b18477943a95b98b66d3f594b5bc5a89515dab4e
+      resolved-ref: "3555743e5bee6e7729a65ff67d842f91b9a340ec"
       url: "https://github.com/GeeksJo/gameKit_package_flutter.git"
     source: git
     version: "0.1.15"
