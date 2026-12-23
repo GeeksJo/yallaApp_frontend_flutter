@@ -68,7 +68,9 @@ class _YallaAppState extends State<YallaApp> with WidgetsBindingObserver {
         return HostEmergencyGate(
           refresh: FirebaseService.instance.refresh,
           recheck: FirebaseService.instance.revision,
-          child: child ?? const SizedBox.shrink(),
+          child: GameKitStoreOpeningOverlay.app(
+            child: child ?? const SizedBox.shrink(),
+          ),
         );
       },
       home: const HomeScreen(),
