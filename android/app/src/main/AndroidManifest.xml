@@ -1,9 +1,15 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
     <!-- Local notification permission (API 33+); channel ids must match NotificationsConfig. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- The Facebook SDK (install tracking) brings this one; no ad network of
+         ours uses it. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE"
+        tools:node="remove" />
     <application
         android:label="Yalla! - 5 seconds"
         android:name="${applicationName}"
@@ -42,6 +48,12 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Would start the Facebook SDK by itself, before the player has
+             answered anything. game_kit_meta_installs starts it instead. -->
+        <provider
+            android:name="com.facebook.internal.FacebookInitProvider"
+            android:authorities="${applicationId}.FacebookInitProvider"
+            tools:node="remove" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

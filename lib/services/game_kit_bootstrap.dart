@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:game_kit/game_kit.dart';
+import 'package:game_kit_meta_installs/game_kit_meta_installs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:yalla/services/meta_installs.dart';
 
 import '../theme/app_theme.dart';
 import 'audio_preference_migration.dart';
@@ -136,6 +138,7 @@ Future<void> initializeGameKit(StorageService storage) async {
   final interstitialCooldownSeconds = FirebaseService.instance
       .resolveInterstitialCooldownSeconds();
 
+  startMetaInstalls();
   await GameKit.initialize(
     GameKitConfig(
       locale: persistedLocale,
@@ -204,6 +207,7 @@ Future<void> initializeGameKit(StorageService storage) async {
           : yallaIosAppId,
     ),
   );
+  unawaited(GameKitMetaInstalls.recheck());
 
   await applyAudioPreferenceMigration(
     audioMigration,
