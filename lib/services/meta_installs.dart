@@ -1,9 +1,8 @@
 import 'package:game_kit/game_kit.dart';
 import 'package:game_kit_meta_installs/game_kit_meta_installs.dart';
 
-/// Yalla's Meta app id. Public, not a secret. Empty until the Meta app
-/// exists: the Facebook SDK then stays asleep.
-const String kMetaAppId = '';
+/// Yalla's own Meta app, in the Majoon business. Public, not a secret.
+const String kMetaAppId = '2112710072714668';
 
 /// Tells Meta about new installs, so Facebook and Instagram ads can be
 /// measured. Call just before `GameKit.initialize`, and
