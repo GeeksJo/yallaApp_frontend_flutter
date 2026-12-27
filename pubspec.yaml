@@ -20,6 +20,14 @@ dependencies:
     git:
       url: https://github.com/GeeksJo/gameKit_package_flutter.git
       ref: development
+  # Reports new installs to Meta, for Facebook ads. Guide: the kit's
+  # docs/INSTALL_TRACKING.md. A commit, not a branch: the Facebook SDK
+  # versions ride on it.
+  game_kit_meta_installs:
+    git:
+      url: https://github.com/GeeksJo/gameKit_package_flutter.git
+      path: packages/game_kit_meta_installs
+      ref: c344378e83d7d906682686e7aad5f8fa9437786d
 
   # Host [DEFAULT] Firebase. Remote Config carries the ads kill switch and the
   # force-update / app-moved values; Messaging receives remote campaigns, which

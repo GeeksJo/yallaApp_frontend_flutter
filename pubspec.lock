@@ -598,6 +598,15 @@ packages:
       url: "https://github.com/GeeksJo/gameKit_package_flutter.git"
     source: git
     version: "0.1.15"
+  game_kit_meta_installs:
+    dependency: "direct main"
+    description:
+      path: "packages/game_kit_meta_installs"
+      ref: c344378e83d7d906682686e7aad5f8fa9437786d
+      resolved-ref: c344378e83d7d906682686e7aad5f8fa9437786d
+      url: "https://github.com/GeeksJo/gameKit_package_flutter.git"
+    source: git
+    version: "0.1.0"
   google_mobile_ads:
     dependency: transitive
     description:

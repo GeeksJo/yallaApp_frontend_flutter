@@ -88,7 +88,9 @@ platform :android do
   def build_android_aab!
     root = project_root.shellescape
     sh("cd #{root} && flutter pub get")
-    sh("cd #{root} && flutter build appbundle --release")
+    # Facebook install tracking. Without META_CLIENT_TOKEN in the environment
+    # the build works and tracking stays off.
+    sh("cd #{root} && flutter build appbundle --release --dart-define=META_CLIENT_TOKEN=#{ENV['META_CLIENT_TOKEN']}")
     UI.user_error!("AAB not found at #{release_aab_path}") unless File.exist?(release_aab_path)
   end
 
